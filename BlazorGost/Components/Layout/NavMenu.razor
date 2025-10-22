@@ -1,0 +1,85 @@
+﻿<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">
+            <i class="fas fa-hotel me-2"></i>
+            <strong>Hotel Management</strong>
+        </a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="flex-column">
+        <!-- Главная панель -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <i class="fas fa-tachometer-alt me-2"></i> Панель управления
+            </NavLink>
+        </div>
+
+        <!-- Бронирование -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="bookings">
+                <i class="fas fa-calendar-check me-2"></i> Бронирование
+            </NavLink>
+        </div>
+
+        <!-- Номера -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="rooms">
+                <i class="fas fa-bed me-2"></i> Номера
+            </NavLink>
+        </div>
+
+        <!-- Гости -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="guests">
+                <i class="fas fa-users me-2"></i> Гости
+            </NavLink>
+        </div>
+
+        <!-- Услуги -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="services">
+                <i class="fas fa-concierge-bell me-2"></i> Услуги
+            </NavLink>
+        </div>
+
+        <!-- Задания персонала -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="tasks">
+                <i class="fas fa-tasks me-2"></i> Задания
+            </NavLink>
+        </div>
+
+        <!-- Отзывы -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="reviews">
+                <i class="fas fa-star me-2"></i> Отзывы
+            </NavLink>
+        </div>
+
+        <!-- Аналитика -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="analytics">
+                <i class="fas fa-chart-bar me-2"></i> Аналитика
+            </NavLink>
+        </div>
+
+        <!-- Чат -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="chat">
+                <i class="fas fa-comments me-2"></i> Чат
+            </NavLink>
+        </div>
+
+        <!-- Техническое обслуживание -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="maintenance">
+                <i class="fas fa-tools me-2"></i> Обслуживание
+            </NavLink>
+        </div>
+    </nav>
+</div>
+

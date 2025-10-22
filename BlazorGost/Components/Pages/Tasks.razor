@@ -1,0 +1,367 @@
+@page "/tasks"
+
+<PageTitle>Задания персонала</PageTitle>
+
+<div class="container-fluid">
+    <!-- Заголовок -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 text-primary">
+                <i class="fas fa-tasks me-3"></i>
+                Задания персонала
+            </h1>
+            <p class="lead text-muted">Управление заданиями по уборке, обслуживанию и ремонту</p>
+        </div>
+    </div>
+
+    <!-- Статистика заданий -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Всего заданий
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">24</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-tasks fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                В работе
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">8</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-clock fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Выполнено
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">14</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                Просрочено
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">2</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Фильтры -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-filter me-2"></i>Фильтры
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Статус задания</label>
+                            <select class="form-select">
+                                <option value="">Все статусы</option>
+                                <option value="pending">Ожидает</option>
+                                <option value="in-progress">В работе</option>
+                                <option value="completed">Выполнено</option>
+                                <option value="overdue">Просрочено</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Тип задания</label>
+                            <select class="form-select">
+                                <option value="">Все типы</option>
+                                <option value="cleaning">Уборка</option>
+                                <option value="maintenance">Обслуживание</option>
+                                <option value="repair">Ремонт</option>
+                                <option value="service">Сервис</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Исполнитель</label>
+                            <select class="form-select">
+                                <option value="">Все исполнители</option>
+                                <option value="1">Мария Иванова</option>
+                                <option value="2">Петр Сидоров</option>
+                                <option value="3">Анна Козлова</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Приоритет</label>
+                            <select class="form-select">
+                                <option value="">Все приоритеты</option>
+                                <option value="low">Низкий</option>
+                                <option value="medium">Средний</option>
+                                <option value="high">Высокий</option>
+                                <option value="urgent">Срочный</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <button class="btn btn-primary me-2">
+                                <i class="fas fa-search me-2"></i>Поиск
+                            </button>
+                            <button class="btn btn-success">
+                                <i class="fas fa-plus me-2"></i>Новое задание
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Список заданий -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-list me-2"></i>Список заданий
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Задание 1 -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card task-card h-100">
+                                <div class="card-header bg-warning text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Уборка номера 102</h6>
+                                        <span class="badge bg-light text-warning">В работе</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="task-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Уборка</p>
+                                        <p class="mb-2"><strong>Исполнитель:</strong> Мария Иванова</p>
+                                        <p class="mb-2"><strong>Приоритет:</strong> <span class="badge bg-success">Средний</span></p>
+                                        <p class="mb-2"><strong>Срок:</strong> 22.10.2025, 14:00</p>
+                                        <p class="mb-2"><strong>Описание:</strong> Полная уборка номера после выезда гостя</p>
+                                        <p class="mb-0"><strong>Прогресс:</strong> 
+                                            <div class="progress mt-1" style="height: 8px;">
+                                                <div class="progress-bar bg-warning" role="progressbar" style="width: 60%"></div>
+                                            </div>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-success btn-sm">
+                                            <i class="fas fa-check me-1"></i>Завершить
+                                        </button>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-info btn-sm">
+                                            <i class="fas fa-comment"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Задание 2 -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card task-card h-100">
+                                <div class="card-header bg-danger text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Ремонт кондиционера 202</h6>
+                                        <span class="badge bg-light text-danger">Просрочено</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="task-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Ремонт</p>
+                                        <p class="mb-2"><strong>Исполнитель:</strong> Петр Сидоров</p>
+                                        <p class="mb-2"><strong>Приоритет:</strong> <span class="badge bg-danger">Срочный</span></p>
+                                        <p class="mb-2"><strong>Срок:</strong> 20.10.2025, 10:00</p>
+                                        <p class="mb-2"><strong>Описание:</strong> Замена компрессора кондиционера</p>
+                                        <p class="mb-0"><strong>Прогресс:</strong> 
+                                            <div class="progress mt-1" style="height: 8px;">
+                                                <div class="progress-bar bg-danger" role="progressbar" style="width: 30%"></div>
+                                            </div>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-warning btn-sm">
+                                            <i class="fas fa-clock me-1"></i>Ускорить
+                                        </button>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-info btn-sm">
+                                            <i class="fas fa-comment"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Задание 3 -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card task-card h-100">
+                                <div class="card-header bg-success text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Обслуживание лифта</h6>
+                                        <span class="badge bg-light text-success">Выполнено</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="task-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Обслуживание</p>
+                                        <p class="mb-2"><strong>Исполнитель:</strong> Анна Козлова</p>
+                                        <p class="mb-2"><strong>Приоритет:</strong> <span class="badge bg-info">Низкий</span></p>
+                                        <p class="mb-2"><strong>Срок:</strong> 21.10.2025, 16:00</p>
+                                        <p class="mb-2"><strong>Описание:</strong> Плановое техническое обслуживание</p>
+                                        <p class="mb-0"><strong>Прогресс:</strong> 
+                                            <div class="progress mt-1" style="height: 8px;">
+                                                <div class="progress-bar bg-success" role="progressbar" style="width: 100%"></div>
+                                            </div>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-outline-success btn-sm">
+                                            <i class="fas fa-eye me-1"></i>Просмотр
+                                        </button>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-info btn-sm">
+                                            <i class="fas fa-comment"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Задание 4 -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card task-card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Подготовка номера 301</h6>
+                                        <span class="badge bg-light text-info">Ожидает</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="task-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Сервис</p>
+                                        <p class="mb-2"><strong>Исполнитель:</strong> Мария Иванова</p>
+                                        <p class="mb-2"><strong>Приоритет:</strong> <span class="badge bg-warning">Высокий</span></p>
+                                        <p class="mb-2"><strong>Срок:</strong> 23.10.2025, 12:00</p>
+                                        <p class="mb-2"><strong>Описание:</strong> Подготовка VIP номера к заселению</p>
+                                        <p class="mb-0"><strong>Прогресс:</strong> 
+                                            <div class="progress mt-1" style="height: 8px;">
+                                                <div class="progress-bar bg-info" role="progressbar" style="width: 0%"></div>
+                                            </div>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-primary btn-sm">
+                                            <i class="fas fa-play me-1"></i>Начать
+                                        </button>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline-info btn-sm">
+                                            <i class="fas fa-comment"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-left-primary {
+        border-left: 0.25rem solid #4e73df !important;
+    }
+    .border-left-warning {
+        border-left: 0.25rem solid #f6c23e !important;
+    }
+    .border-left-success {
+        border-left: 0.25rem solid #1cc88a !important;
+    }
+    .border-left-danger {
+        border-left: 0.25rem solid #e74a3b !important;
+    }
+    
+    .task-card {
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .task-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .task-info p {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .card-header h6 {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    
+    .progress {
+        background-color: #e9ecef;
+    }
+</style>

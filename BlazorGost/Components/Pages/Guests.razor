@@ -1,0 +1,393 @@
+@page "/guests"
+
+<PageTitle>Гости</PageTitle>
+
+<div class="container-fluid">
+    <!-- Заголовок -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 text-primary">
+                <i class="fas fa-users me-3"></i>
+                Управление гостями
+            </h1>
+            <p class="lead text-muted">Просмотр информации о гостях и управление их профилями</p>
+        </div>
+    </div>
+
+    <!-- Статистика гостей -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Всего гостей
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">156</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                В гостинице сейчас
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">42</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                VIP гости
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">8</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-crown fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Новые за месяц
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">23</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-plus fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Фильтры и поиск -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-filter me-2"></i>Фильтры и поиск
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Статус гостя</label>
+                            <select class="form-select">
+                                <option value="">Все статусы</option>
+                                <option value="current">В гостинице</option>
+                                <option value="checked-out">Выселен</option>
+                                <option value="vip">VIP</option>
+                                <option value="blacklist">Черный список</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Тип гостя</label>
+                            <select class="form-select">
+                                <option value="">Все типы</option>
+                                <option value="individual">Частное лицо</option>
+                                <option value="business">Бизнес</option>
+                                <option value="group">Группа</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Дата регистрации</label>
+                            <input type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Поиск</label>
+                            <input type="text" class="form-control" placeholder="Имя, email или телефон" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <button class="btn btn-primary me-2">
+                                <i class="fas fa-search me-2"></i>Поиск
+                            </button>
+                            <button class="btn btn-success">
+                                <i class="fas fa-plus me-2"></i>Добавить гостя
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Список гостей -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-list me-2"></i>Список гостей
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Гость</th>
+                                    <th>Контакт</th>
+                                    <th>Статус</th>
+                                    <th>Номер</th>
+                                    <th>Дата заезда</th>
+                                    <th>Дата выезда</th>
+                                    <th>История</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                                ИИ
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">Иванов Иван Иванович</div>
+                                                <small class="text-muted">ID: #001</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <div class="fw-bold">ivanov@email.com</div>
+                                            <small class="text-muted">+7 (999) 123-45-67</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success">В гостинице</span>
+                                        <small class="d-block text-muted">VIP</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">201</span>
+                                        <small class="d-block text-muted">Deluxe</small>
+                                    </td>
+                                    <td>25.10.2025</td>
+                                    <td>30.10.2025</td>
+                                    <td>
+                                        <span class="badge bg-secondary">3 брони</span>
+                                        <small class="d-block text-muted">₽45,000</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-sm btn-outline-primary" title="Профиль">
+                                                <i class="fas fa-user"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-success" title="Сообщение">
+                                                <i class="fas fa-envelope"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-info" title="История">
+                                                <i class="fas fa-history"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                                ПП
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">Петров Петр Петрович</div>
+                                                <small class="text-muted">ID: #002</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <div class="fw-bold">petrov@email.com</div>
+                                            <small class="text-muted">+7 (999) 234-56-78</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-warning">Ожидает заселения</span>
+                                        <small class="d-block text-muted">Обычный</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">102</span>
+                                        <small class="d-block text-muted">Standard</small>
+                                    </td>
+                                    <td>28.10.2025</td>
+                                    <td>02.11.2025</td>
+                                    <td>
+                                        <span class="badge bg-secondary">1 бронь</span>
+                                        <small class="d-block text-muted">₽15,000</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-sm btn-outline-primary" title="Профиль">
+                                                <i class="fas fa-user"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-success" title="Сообщение">
+                                                <i class="fas fa-envelope"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-info" title="История">
+                                                <i class="fas fa-history"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                                СС
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">Сидоров Сидор Сидорович</div>
+                                                <small class="text-muted">ID: #003</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <div class="fw-bold">sidorov@email.com</div>
+                                            <small class="text-muted">+7 (999) 345-67-89</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">Выселен</span>
+                                        <small class="d-block text-muted">VIP</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">-</span>
+                                        <small class="d-block text-muted">Был 301</small>
+                                    </td>
+                                    <td>20.10.2025</td>
+                                    <td>25.10.2025</td>
+                                    <td>
+                                        <span class="badge bg-secondary">5 броней</span>
+                                        <small class="d-block text-muted">₽125,000</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-sm btn-outline-primary" title="Профиль">
+                                                <i class="fas fa-user"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-success" title="Сообщение">
+                                                <i class="fas fa-envelope"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-info" title="История">
+                                                <i class="fas fa-history"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm bg-danger text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                                КК
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">Козлов Константин Константинович</div>
+                                                <small class="text-muted">ID: #004</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <div class="fw-bold">kozlov@email.com</div>
+                                            <small class="text-muted">+7 (999) 456-78-90</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-danger">Черный список</span>
+                                        <small class="d-block text-muted">Проблемный</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">-</span>
+                                        <small class="d-block text-muted">Запрет</small>
+                                    </td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>
+                                        <span class="badge bg-danger">2 нарушения</span>
+                                        <small class="d-block text-muted">₽0</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-sm btn-outline-primary" title="Профиль">
+                                                <i class="fas fa-user"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-warning" title="Разблокировать">
+                                                <i class="fas fa-unlock"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-info" title="История">
+                                                <i class="fas fa-history"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-left-primary {
+        border-left: 0.25rem solid #4e73df !important;
+    }
+    .border-left-success {
+        border-left: 0.25rem solid #1cc88a !important;
+    }
+    .border-left-info {
+        border-left: 0.25rem solid #36b9cc !important;
+    }
+    .border-left-warning {
+        border-left: 0.25rem solid #f6c23e !important;
+    }
+    
+    .avatar-sm {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+    
+    .table th {
+        border-top: none;
+        font-weight: 600;
+    }
+    
+    .btn-group .btn {
+        margin-right: 2px;
+    }
+</style>

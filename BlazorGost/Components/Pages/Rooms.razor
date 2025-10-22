@@ -1,0 +1,378 @@
+@page "/rooms"
+
+<PageTitle>Номера</PageTitle>
+
+<div class="container-fluid">
+    <!-- Заголовок -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 text-primary">
+                <i class="fas fa-bed me-3"></i>
+                Управление номерами
+            </h1>
+            <p class="lead text-muted">Просмотр статуса номеров и управление их состоянием</p>
+        </div>
+    </div>
+
+    <!-- Статистика номеров -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Свободные номера
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">6</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-bed fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Занятые номера
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                На уборке
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">3</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-broom fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                На ремонте
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">1</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-tools fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Фильтры -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-filter me-2"></i>Фильтры
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Статус номера</label>
+                            <select class="form-select">
+                                <option value="">Все статусы</option>
+                                <option value="available">Свободен</option>
+                                <option value="occupied">Занят</option>
+                                <option value="cleaning">На уборке</option>
+                                <option value="maintenance">На ремонте</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Тип номера</label>
+                            <select class="form-select">
+                                <option value="">Все типы</option>
+                                <option value="standard">Standard</option>
+                                <option value="deluxe">Deluxe</option>
+                                <option value="suite">Suite</option>
+                                <option value="presidential">Presidential</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Этаж</label>
+                            <select class="form-select">
+                                <option value="">Все этажи</option>
+                                <option value="1">1 этаж</option>
+                                <option value="2">2 этаж</option>
+                                <option value="3">3 этаж</option>
+                                <option value="4">4 этаж</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Поиск по номеру</label>
+                            <input type="text" class="form-control" placeholder="Номер комнаты" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сетка номеров -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-th me-2"></i>Сетка номеров
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Номер 101 -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                            <div class="card room-card h-100">
+                                <div class="card-header bg-success text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Номер 101</h6>
+                                        <span class="badge bg-light text-success">Свободен</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="room-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Standard</p>
+                                        <p class="mb-2"><strong>Вместимость:</strong> 2 гостя</p>
+                                        <p class="mb-2"><strong>Цена:</strong> ₽5,000/ночь</p>
+                                        <p class="mb-2"><strong>Удобства:</strong> Wi-Fi, Кондиционер</p>
+                                        <p class="mb-0"><strong>Вид:</strong> На сад</p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-success btn-sm">
+                                            <i class="fas fa-plus me-1"></i>Забронировать
+                                        </button>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Номер 102 -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                            <div class="card room-card h-100">
+                                <div class="card-header bg-warning text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Номер 102</h6>
+                                        <span class="badge bg-light text-warning">Занят</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="room-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Standard</p>
+                                        <p class="mb-2"><strong>Вместимость:</strong> 2 гостя</p>
+                                        <p class="mb-2"><strong>Цена:</strong> ₽5,000/ночь</p>
+                                        <p class="mb-2"><strong>Гость:</strong> Петров П.П.</p>
+                                        <p class="mb-0"><strong>Выезд:</strong> 28.10.2025</p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye me-1"></i>Просмотр
+                                        </button>
+                                        <button class="btn btn-outline-warning btn-sm">
+                                            <i class="fas fa-sign-out-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Номер 201 -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                            <div class="card room-card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Номер 201</h6>
+                                        <span class="badge bg-light text-info">На уборке</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="room-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Deluxe</p>
+                                        <p class="mb-2"><strong>Вместимость:</strong> 3 гостя</p>
+                                        <p class="mb-2"><strong>Цена:</strong> ₽7,500/ночь</p>
+                                        <p class="mb-2"><strong>Удобства:</strong> Wi-Fi, Кондиционер, Мини-бар</p>
+                                        <p class="mb-0"><strong>Вид:</strong> На море</p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-success btn-sm">
+                                            <i class="fas fa-check me-1"></i>Готов
+                                        </button>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Номер 202 -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                            <div class="card room-card h-100">
+                                <div class="card-header bg-danger text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Номер 202</h6>
+                                        <span class="badge bg-light text-danger">На ремонте</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="room-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Deluxe</p>
+                                        <p class="mb-2"><strong>Вместимость:</strong> 3 гостя</p>
+                                        <p class="mb-2"><strong>Цена:</strong> ₽7,500/ночь</p>
+                                        <p class="mb-2"><strong>Проблема:</strong> Не работает кондиционер</p>
+                                        <p class="mb-0"><strong>Ожидаемое завершение:</strong> 25.10.2025</p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-success btn-sm">
+                                            <i class="fas fa-tools me-1"></i>Завершить
+                                        </button>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Номер 301 -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                            <div class="card room-card h-100">
+                                <div class="card-header bg-success text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Номер 301</h6>
+                                        <span class="badge bg-light text-success">Свободен</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="room-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Suite</p>
+                                        <p class="mb-2"><strong>Вместимость:</strong> 4 гостя</p>
+                                        <p class="mb-2"><strong>Цена:</strong> ₽12,500/ночь</p>
+                                        <p class="mb-2"><strong>Удобства:</strong> Wi-Fi, Кондиционер, Джакузи</p>
+                                        <p class="mb-0"><strong>Вид:</strong> На море</p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-success btn-sm">
+                                            <i class="fas fa-plus me-1"></i>Забронировать
+                                        </button>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Номер 401 -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                            <div class="card room-card h-100">
+                                <div class="card-header bg-warning text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Номер 401</h6>
+                                        <span class="badge bg-light text-warning">Занят</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="room-info">
+                                        <p class="mb-2"><strong>Тип:</strong> Presidential</p>
+                                        <p class="mb-2"><strong>Вместимость:</strong> 6 гостей</p>
+                                        <p class="mb-2"><strong>Цена:</strong> ₽25,000/ночь</p>
+                                        <p class="mb-2"><strong>Гость:</strong> Сидоров С.С.</p>
+                                        <p class="mb-0"><strong>Выезд:</strong> 30.10.2025</p>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye me-1"></i>Просмотр
+                                        </button>
+                                        <button class="btn btn-outline-warning btn-sm">
+                                            <i class="fas fa-sign-out-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-left-success {
+        border-left: 0.25rem solid #1cc88a !important;
+    }
+    .border-left-warning {
+        border-left: 0.25rem solid #f6c23e !important;
+    }
+    .border-left-info {
+        border-left: 0.25rem solid #36b9cc !important;
+    }
+    .border-left-danger {
+        border-left: 0.25rem solid #e74a3b !important;
+    }
+    
+    .room-card {
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .room-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .room-info p {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .card-header h6 {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+</style>
